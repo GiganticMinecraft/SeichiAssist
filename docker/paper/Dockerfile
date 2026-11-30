@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM ghcr.io/giganticminecraft/chunk-search-rs:latest@sha256:d08779d3f72cec13b60b2aeb9003ab77aaa857987e60c34ab35b921e432466c3 as chunk-search-provider
+FROM ghcr.io/giganticminecraft/chunk-search-rs:latest@sha256:5da3e75b4f1ce8bf7e4c148dcfe531dc3d0e5d4b7e80afe9edc4a6528f60aee3 as chunk-search-provider
 FROM ghcr.io/giganticminecraft/seichiassist-runner-v2:latest@sha256:7132d23c81d1469d410d1f33ec1d61e554ad4e6a15ab081fd84508d44559504a
 FROM mikefarah/yq:4.54.3 as yq
 
