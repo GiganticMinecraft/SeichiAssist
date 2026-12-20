@@ -8,9 +8,10 @@ import com.github.unchama.contextualexecutor.{
 }
 import com.github.unchama.targetedeffect.TargetedEffect
 import com.github.unchama.targetedeffect.commandsender.MessageEffect
+import org.mockito.ArgumentMatchers.anyString
+import org.mockito.Mockito.{mock, never, verify}
 import org.bukkit.command.{Command, CommandSender}
 import org.bukkit.entity.Player
-import org.scalamock.scalatest.MockFactory
 import org.scalatest.wordspec.AnyWordSpec
 
 /**
@@ -19,7 +20,7 @@ import org.scalatest.wordspec.AnyWordSpec
  * Scala 2時代はShapeless HListで実装されていた引数型の蓄積がScala 3のTupleへ置き換えられたため、
  * 引数のパース順序、エラー通知、送信者の絞り込みといった外部から観測できる挙動をここで固定する。
  */
-class ContextualExecutorBuilderSpec extends AnyWordSpec with MockFactory {
+class ContextualExecutorBuilderSpec extends AnyWordSpec {
 
   private val dummyCommand: Command = new Command("dummy") {
     override def execute(sender: CommandSender, label: String, args: Array[String]): Boolean =
@@ -38,7 +39,7 @@ class ContextualExecutorBuilderSpec extends AnyWordSpec with MockFactory {
 
   "引数を取らないビルダー" should {
     "空のタプルと未パース引数をそのまま実行部へ渡す" in {
-      val sender = stub[CommandSender]
+      val sender = mock(classOf[CommandSender])
       var capturedParsed: Option[Tuple] = None
       var capturedYetToBeParsed: Option[List[String]] = None
 
@@ -58,7 +59,7 @@ class ContextualExecutorBuilderSpec extends AnyWordSpec with MockFactory {
 
   "thenParseを使ったビルダー" should {
     "正常な引数をパースしてタプルとして実行部へ渡す" in {
-      val sender = stub[CommandSender]
+      val sender = mock(classOf[CommandSender])
       var captured: Option[Tuple] = None
 
       val executor =
@@ -72,7 +73,7 @@ class ContextualExecutorBuilderSpec extends AnyWordSpec with MockFactory {
     }
 
     "複数の引数を宣言順にパースし、余剰引数はyetToBeParsedに残す" in {
-      val sender = stub[CommandSender]
+      val sender = mock(classOf[CommandSender])
       var capturedParsed: Option[Tuple] = None
       var capturedYetToBeParsed: Option[List[String]] = None
 
@@ -96,7 +97,7 @@ class ContextualExecutorBuilderSpec extends AnyWordSpec with MockFactory {
     }
 
     "パースに失敗した場合、実行部を呼ばず失敗エフェクトを送信者へ送る" in {
-      val sender = stub[CommandSender]
+      val sender = mock(classOf[CommandSender])
       var executed = false
 
       val executor = ContextualExecutorBuilder
@@ -107,11 +108,11 @@ class ContextualExecutorBuilderSpec extends AnyWordSpec with MockFactory {
       executor.executionWith(contextWith(sender, List("abc"))).unsafeRunSync()
 
       assert(!executed)
-      (sender.sendMessage(_: String)).verify("整数を指定してください。")
+      verify(sender).sendMessage("整数を指定してください。")
     }
 
     "引数が不足した場合、既定では何もせず実行部も呼ばない" in {
-      val sender = stub[CommandSender]
+      val sender = mock(classOf[CommandSender])
       var executed = false
 
       val executor =
@@ -122,11 +123,11 @@ class ContextualExecutorBuilderSpec extends AnyWordSpec with MockFactory {
       executor.executionWith(contextWith(sender, List())).unsafeRunSync()
 
       assert(!executed)
-      (sender.sendMessage(_: String)).verify(*).never()
+      verify(sender, never()).sendMessage(anyString())
     }
 
     "引数が不足した場合、ifArgumentsMissingで指定したExecutorが元のコンテキストで実行される" in {
-      val sender = stub[CommandSender]
+      val sender = mock(classOf[CommandSender])
       val missingArgumentsHandler = new RecordingExecutor
       var executed = false
 
@@ -146,7 +147,7 @@ class ContextualExecutorBuilderSpec extends AnyWordSpec with MockFactory {
 
   "refineSenderWithErrorを使ったビルダー" should {
     "送信者が要求された型であれば実行部を呼ぶ" in {
-      val playerSender = stub[Player]
+      val playerSender = mock(classOf[Player])
       var executed = false
 
       val executor = ContextualExecutorBuilder
@@ -160,7 +161,7 @@ class ContextualExecutorBuilderSpec extends AnyWordSpec with MockFactory {
     }
 
     "送信者が要求された型でなければエラーメッセージを送り、実行部を呼ばない" in {
-      val consoleSender = stub[CommandSender]
+      val consoleSender = mock(classOf[CommandSender])
       var executed = false
 
       val executor = ContextualExecutorBuilder
@@ -171,11 +172,11 @@ class ContextualExecutorBuilderSpec extends AnyWordSpec with MockFactory {
       executor.executionWith(contextWith(consoleSender, List())).unsafeRunSync()
 
       assert(!executed)
-      (consoleSender.sendMessage(_: String)).verify("このコマンドはゲーム内から実行してください。")
+      verify(consoleSender).sendMessage("このコマンドはゲーム内から実行してください。")
     }
 
     "型の絞り込みと引数パースを組み合わせられる" in {
-      val playerSender = stub[Player]
+      val playerSender = mock(classOf[Player])
       var captured: Option[Tuple] = None
 
       val executor = ContextualExecutorBuilder

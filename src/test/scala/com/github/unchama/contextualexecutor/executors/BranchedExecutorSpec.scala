@@ -6,8 +6,8 @@ import com.github.unchama.contextualexecutor.{
   ExecutedCommand,
   RawCommandContext
 }
+import org.mockito.Mockito.mock
 import org.bukkit.command.{Command, CommandSender}
-import org.scalamock.scalatest.MockFactory
 import org.scalatest.wordspec.AnyWordSpec
 
 /**
@@ -16,7 +16,7 @@ import org.scalatest.wordspec.AnyWordSpec
  * ほぼすべてのコマンドがサブコマンドのルーティングにこのExecutorを利用しているため、
  * Scala 3移行前に分岐解決とタブ補完候補の挙動を固定する。
  */
-class BranchedExecutorSpec extends AnyWordSpec with MockFactory {
+class BranchedExecutorSpec extends AnyWordSpec {
 
   private val dummyCommand: Command = new Command("dummy") {
     override def execute(sender: CommandSender, label: String, args: Array[String]): Boolean =
@@ -24,7 +24,11 @@ class BranchedExecutorSpec extends AnyWordSpec with MockFactory {
   }
 
   private def contextWith(args: List[String]): RawCommandContext =
-    RawCommandContext(stub[CommandSender], ExecutedCommand(dummyCommand, "dummy"), args)
+    RawCommandContext(
+      mock(classOf[CommandSender]),
+      ExecutedCommand(dummyCommand, "dummy"),
+      args
+    )
 
   private class RecordingExecutor(tabCandidates: List[String] = Nil)
       extends ContextualExecutor {
