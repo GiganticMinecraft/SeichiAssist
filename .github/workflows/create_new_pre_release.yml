@@ -39,7 +39,7 @@ jobs:
           echo "value=$TAG_NAME" >> $GITHUB_OUTPUT
 
       - name: Create pre release
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3
         # GiganticMinecraftにあるSeichiAssistリポジトリのブランチからのPRのみ実行
         if: ${{ github.event.pull_request.head.repo.full_name == github.event.pull_request.base.repo.full_name }}
         env:
