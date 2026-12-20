@@ -52,6 +52,7 @@ val providedDependencies = Seq(
 ).map(_ % "provided")
 
 val testDependencies = Seq(
+  "org.mockito" % "mockito-core" % "5.14.2",
   "org.scalamock" %% "scalamock" % "6.2.0",
   "org.scalatest" %% "scalatest" % "3.2.20",
   "org.scalatestplus" %% "scalacheck-1-19" % "3.2.20.0",
