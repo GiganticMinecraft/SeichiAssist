@@ -15,7 +15,7 @@ on:
 
 jobs:
   create_release:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     container: ghcr.io/giganticminecraft/seichiassist-builder-v2:776da10
     steps:
       - name: Checkout repository
@@ -47,7 +47,7 @@ jobs:
 
 
       - name: Create pre release
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:

@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1
-FROM ghcr.io/giganticminecraft/chunk-search-rs:latest@sha256:86fa73788b8e77a764f0c5a29b4002edd0630d56dcda3e9972fc4aa0fefec57b as chunk-search-provider
-FROM ghcr.io/giganticminecraft/seichiassist-runner-v2:latest@sha256:63936652d077933059965e759d9563e46eb69b8e3ae2eaf7a45b516de2ea354c
-FROM mikefarah/yq:4.53.6 as yq
+FROM ghcr.io/giganticminecraft/chunk-search-rs:latest@sha256:5da3e75b4f1ce8bf7e4c148dcfe531dc3d0e5d4b7e80afe9edc4a6528f60aee3 as chunk-search-provider
+FROM ghcr.io/giganticminecraft/seichiassist-runner-v2:latest@sha256:7132d23c81d1469d410d1f33ec1d61e554ad4e6a15ab081fd84508d44559504a
+FROM mikefarah/yq:4.54.3 as yq
 
-FROM itzg/minecraft-server:stable-java17@sha256:0198cb9f0c7e7b1747645040e1245a6915c122662f3106f3b0979473a953ab61
+FROM itzg/minecraft-server:stable-java17@sha256:94e447e5154d17c3bc3afb4dc8a339a67ade040c780c25572214f88df8048085
 
 # nkf と zip 展開ツールをインストール
 RUN \

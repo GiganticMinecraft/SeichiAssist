@@ -87,7 +87,7 @@ object System {
               Kleisli { player =>
                 gachaListProvider.readGachaList.flatMap { gachaList =>
                   inventoryTradeAction.execute(player, contents)(
-                    gachaTradeRule.ruleFor(player.getName(), gachaList)
+                    using gachaTradeRule.ruleFor(player.getName(), gachaList)
                   )
                 }
               }
@@ -112,7 +112,7 @@ object System {
           )
         )
 
-        override val managedRepositoryControls: Seq[BukkitRepositoryControls[F, _]] = Seq(
+        override val managedRepositoryControls: Seq[BukkitRepositoryControls[F, ?]] = Seq(
           tradeFromMineStackRepositoryControls.coerceFinalizationContextTo[F]
         )
       }

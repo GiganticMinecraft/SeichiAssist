@@ -15,8 +15,8 @@ import org.bukkit.{Material, Sound}
 
 class PlayerInventoryListener(
   implicit effectEnvironment: EffectEnvironment,
-  ioCanOpenBuildMainMenu: IO CanOpen BuildMainMenu.type,
   // TODO(paper-hold): delete this parameter
+  ioCanOpenBuildMainMenu: IO CanOpen BuildMainMenu.type,
   playerHeadSkinAPI: PlayerHeadSkinAPI[IO, Player]
 ) extends Listener {
 
