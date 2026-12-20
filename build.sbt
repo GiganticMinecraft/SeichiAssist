@@ -4,7 +4,7 @@ import java.io._
 
 // region 全プロジェクト共通のメタデータ
 
-ThisBuild / scalaVersion := "3.3.8"
+ThisBuild / scalaVersion := "3.10.1"
 // ThisBuild / version はGitHub Actionsによって取得/自動更新される。
 // 次の行は ThisBuild / version := "(\d*)" の形式でなければならない。
 ThisBuild / version := "106"
@@ -42,8 +42,8 @@ resolvers ++= Seq(
 
 val providedDependencies = Seq(
   "org.jetbrains" % "annotations" % "26.1.0",
-  "org.apache.commons" % "commons-lang3" % "3.20.0",
-  "commons-codec" % "commons-codec" % "1.22.1",
+  "org.apache.commons" % "commons-lang3" % "3.22.0",
+  "commons-codec" % "commons-codec" % "1.23.0",
   "org.spigotmc" % "spigot-api" % "1.18.2-R0.1-SNAPSHOT",
   // https://maven.enginehub.org/repo/com/sk89q/worldedit/worldedit-bukkit/
   "com.sk89q.worldguard" % "worldguard-bukkit" % "7.0.7",
@@ -56,20 +56,20 @@ val testDependencies = Seq(
   "org.scalatest" %% "scalatest" % "3.2.20",
   "org.scalatestplus" %% "scalacheck-1-19" % "3.2.20.0",
   // テスト用のTestSchedulerを使うため
-  "io.monix" %% "monix" % "3.5.0"
+  "io.monix" %% "monix" % "3.5.2"
 ).map(_ % "test")
 
 val dependenciesToEmbed = Seq(
   "org.scala-lang.modules" %% "scala-collection-contrib" % "0.4.0",
 
   // DB
-  "org.mariadb.jdbc" % "mariadb-java-client" % "3.5.10",
-  "org.flywaydb" % "flyway-core" % "13.3.0",
-  "org.flywaydb" % "flyway-mysql" % "13.3.0",
+  "org.mariadb.jdbc" % "mariadb-java-client" % "4.0.0",
+  "org.flywaydb" % "flyway-core" % "13.13.0",
+  "org.flywaydb" % "flyway-mysql" % "13.13.0",
   "org.scalikejdbc" %% "scalikejdbc" % "4.3.5",
 
   // redis
-  "io.github.rediscala" %% "rediscala" % "2.1.0",
+  "io.github.rediscala" %% "rediscala" % "3.0.0",
 
   // effect system
   "org.typelevel" %% "cats-core" % "2.13.0",
@@ -86,22 +86,22 @@ val dependenciesToEmbed = Seq(
   "org.slf4j" % "slf4j-jdk14" % "1.7.36",
 
   // type-safety utils
-  "io.github.iltotore" %% "iron" % "3.3.2-4-36c079",
-  "com.beachape" %% "enumeratum" % "1.9.8",
+  "io.github.iltotore" %% "iron" % "3.4.1",
+  "com.beachape" %% "enumeratum" % "1.9.9",
 
   // protobuf
   "com.thesamet.scalapb" %% "scalapb-runtime" % scalapb.compiler.Version.scalapbVersion,
 
   // JSON
-  "io.circe" %% "circe-core" % "0.14.16",
-  "io.circe" %% "circe-generic" % "0.14.16",
-  "io.circe" %% "circe-parser" % "0.14.16",
+  "io.circe" %% "circe-core" % "0.14.17",
+  "io.circe" %% "circe-generic" % "0.14.17",
+  "io.circe" %% "circe-parser" % "0.14.17",
 
   // ajd4jp
   "com.github.KisaragiEffective" % "ajd4jp-mirror" % "8.0.2.2021",
 
   // Sentry
-  "io.sentry" % "sentry" % "8.55.0"
+  "io.sentry" % "sentry" % "8.66.0"
 )
 
 // endregion
@@ -184,6 +184,8 @@ lazy val root = (project in file(".")).settings(
   // コンパイルできない。再度有効化する場合は、ルールを別プロジェクトへ切り出して
   // 2.13でクロスビルドする必要がある。
   ScalafixConfig / sources := Nil,
+  // 依存ライブラリの旧版scala3-libraryでは、コンパイラがTASTyを解決できない。
+  dependencyOverrides += "org.scala-lang" %% "scala3-library" % scalaVersion.value,
   excludeDependencies := Seq(ExclusionRule(organization = "org.bukkit", name = "bukkit")),
   unmanagedBase := baseDirectory.value / "localDependencies",
   scalacOptions ++= Seq(

@@ -60,9 +60,9 @@ object ActiveSkillMenu extends Menu {
   class Environment(
     implicit val breakCountApi: BreakCountAPI[IO, SyncIO, Player],
     val manaApi: ManaApi[IO, SyncIO, Player],
-    val ioCanOpenActiveSkillMenu: IO CanOpen ActiveSkillMenu.type,
-    val ioCanOpenActiveSkillEffectMenu: IO CanOpen ActiveSkillEffectMenu.type,
-    val ioCanOpenFirstPage: IO CanOpen FirstPage.type,
+    val ioCanOpenActiveSkillMenu: IO `CanOpen` ActiveSkillMenu.type,
+    val ioCanOpenActiveSkillEffectMenu: IO `CanOpen` ActiveSkillEffectMenu.type,
+    val ioCanOpenFirstPage: IO `CanOpen` FirstPage.type,
     val ioOnMainThread: OnMinecraftServerThread[IO],
     val globalNotification: DiscordNotificationAPI[IO],
     val playerHeadSkinAPI: PlayerHeadSkinAPI[IO, Player]
@@ -148,7 +148,8 @@ object ActiveSkillMenu extends Menu {
       } yield {
         val selectionState = ButtonComputations.selectionStateOf(skill)(state)
         import com.github.unchama.seichiassist.concurrent.PluginExecutionContexts.asyncShift
-        implicit val concurrentEffect: ConcurrentEffect[IO] = IO.ioConcurrentEffect(asyncShift)
+        implicit val concurrentEffect: ConcurrentEffect[IO] =
+          IO.ioConcurrentEffect(using asyncShift)
         ButtonComputations.seichiSkillButton(selectionState, skill)
       }
     }
@@ -468,7 +469,7 @@ object ActiveSkillMenu extends Menu {
 
   private object ConstantButtons {
     def skillEffectMenuButton(
-      implicit ioCanOpenActiveSkillEffectMenu: IO CanOpen ActiveSkillEffectMenu.type
+      implicit ioCanOpenActiveSkillEffectMenu: IO `CanOpen` ActiveSkillEffectMenu.type
     ): Button = {
       Button(
         new IconItemStackBuilder(Material.BOOKSHELF)
