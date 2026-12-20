@@ -253,14 +253,14 @@ class GachaCommand[F[_]: OnMinecraftServerThread: ConcurrentEffect](
               val itemStack = gachaPrize.itemStack
               val probability = gachaPrize.probability.value
 
-              s"${gachaPrize.id.id}|${itemStack.getType.toString}/${itemStack.getItemMeta.getDisplayName}$RESET|${itemStack.getAmount}|$probability(${probability * 100}%)"
+              s"${gachaPrize.id.id}|${itemStack.getType.toString}/${itemStack.getItemMeta.getDisplayName}$RESET|${itemStack.getAmount}|${probability * 100}%"
             }
             .toList
 
           val totalProbability = eventGachaPrizes.map(_.probability.value).sum
           MessageEffectF(
             List(s"${RED}アイテム番号|アイテム名|アイテム数|出現確率") ++ gachaPrizeInformation ++ List(
-              s"${RED}合計確率: $totalProbability(${totalProbability * 100}%)",
+              s"${RED}合計確率: ${totalProbability * 100}%",
               s"${RED}合計確率は100%以内に収まるようにしてください。"
             )
           )
@@ -276,13 +276,13 @@ class GachaCommand[F[_]: OnMinecraftServerThread: ConcurrentEffect](
             val probability = gachaPrize.probability.value
             val isSign = if (gachaPrize.signOwner) "あり" else "なし"
 
-            s"${gachaPrize.id.id}|${itemStack.getType.toString}/${itemStack.getItemMeta.getDisplayName}|${itemStack.getAmount}|$probability(${probability * 100}%)|$isSign"
+            s"${gachaPrize.id.id}|${itemStack.getType.toString}/${itemStack.getItemMeta.getDisplayName}|${itemStack.getAmount}|${probability * 100}%|$isSign"
           }.toList
 
           val totalProbability = gachaPrizes.map(_.probability.value).sum
           MessageEffectF(
             List(s"${RED}アイテム番号|アイテム名|アイテム数|出現確率|記名の有無") ++ gachaPrizeInformation ++ List(
-              s"${RED}合計確率: $totalProbability(${totalProbability * 100}%)",
+              s"${RED}合計確率: ${totalProbability * 100}%",
               s"${RED}合計確率は100%以内に収まるようにしてください。"
             )
           )
