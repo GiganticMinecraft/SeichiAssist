@@ -276,7 +276,7 @@ class GachaCommand[F[_]: OnMinecraftServerThread: ConcurrentEffect](
             val probability = gachaPrize.probability.value
             val isSign = if (gachaPrize.signOwner) "あり" else "なし"
 
-            s"${gachaPrize.id.id}|${itemStack.getType.toString}/${itemStack.getItemMeta.getDisplayName}|${itemStack.getAmount}|$probability(${probability * 100}%)|$isSign"
+            s"${gachaPrize.id.id}|${itemStack.getType.toString}/${itemStack.getItemMeta.getDisplayName}$RESET|${itemStack.getAmount}|$probability(${probability * 100}%)|$isSign"
           }.toList
 
           val totalProbability = gachaPrizes.map(_.probability.value).sum
