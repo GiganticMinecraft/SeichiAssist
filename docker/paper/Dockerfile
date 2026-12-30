@@ -3,7 +3,7 @@ FROM ghcr.io/giganticminecraft/chunk-search-rs:latest@sha256:72002a9a401434b8efd
 FROM ghcr.io/giganticminecraft/seichiassist-runner-v2:latest@sha256:7132d23c81d1469d410d1f33ec1d61e554ad4e6a15ab081fd84508d44559504a
 FROM mikefarah/yq:4.54.3 as yq
 
-FROM itzg/minecraft-server:stable-java17@sha256:94e447e5154d17c3bc3afb4dc8a339a67ade040c780c25572214f88df8048085
+FROM itzg/minecraft-server:stable-java17@sha256:b8515df3145c7dd3dc1528f25156c607a300410d0fd0618bda21b5408666971a
 
 # nkf と zip 展開ツールをインストール
 RUN \
